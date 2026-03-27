@@ -22,7 +22,6 @@ public class StudentPage {
     By mobile = By.id("userNumber");
     By upload = By.id("uploadPicture");
     By submit = By.id("submit");
-    By dob = By.id("dateOfBirthInput");
     By genderMale = By.xpath("//label[text()='Male']");
     By genderFemale = By.xpath("//label[text()='Female']");
     By genderOther = By.xpath("//label[text()='Other']");
@@ -72,7 +71,7 @@ public class StudentPage {
 
     public void uploadPhoto(String path){
         WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(upload));
-        element.sendKeys("C:/Users/aksha/OneDrive/Pictures/photo.jpg");
+        element.sendKeys(path);
     }
 
     public void selectHobbies(String hobbies){
@@ -103,7 +102,6 @@ public class StudentPage {
     public void submitForm(){
         JavascriptExecutor js = (JavascriptExecutor) driver;
 
-        // Scroll down to submit button
         js.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(submit));
 
         WebElement button = wait.until(ExpectedConditions.elementToBeClickable(submit));

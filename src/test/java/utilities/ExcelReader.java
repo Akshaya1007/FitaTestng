@@ -11,7 +11,9 @@ public class ExcelReader {
 
         try{
 
-            FileInputStream fis = new FileInputStream("testdata/students_data.xlsx");
+            FileInputStream fis = new FileInputStream(
+                    System.getProperty("user.dir") + "/testdata/students_data.xlsx"
+            );
 
             Workbook wb = WorkbookFactory.create(fis);
 
